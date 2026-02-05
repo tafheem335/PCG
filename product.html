@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | Precious Colour Gems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .product-detail-container {
+            padding-top: 150px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .product-gallery {
+            position: sticky;
+            top: 150px;
+            height: fit-content;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .thumbnail-strip {
+            display: flex;
+            gap: 15px;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .thumbnail.active {
+            border-color: var(--primary-gold);
+        }
+
+        .product-desc h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .product-desc .price {
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .spec-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+
+        .spec-table tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .spec-table td {
+            padding: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        .spec-label {
+            color: var(--text-grey);
+            width: 40%;
+            font-weight: 500;
+        }
+
+        .spec-value {
+            color: var(--pearl-white);
+            font-weight: 600;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .product-detail-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .product-gallery {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="main-header" class="scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">PRECIOUS COLOUR GEMS</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" id="product-detail-view">
+        <div class="product-detail-container" id="loader">
+            <h2 style="grid-column: 1/-1; text-align: center; padding: 100px;">Loading Gemstone Details...</h2>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4 class="logo" style="margin-bottom: 20px;">PCG</h4>
+                <p>The Manufacturer of fine precious and semi-precious gemstones.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <p>Office: B-11, Floor B1, Jewellery Trade Center, Bangkok</p>
+                <p>Email: preciouscolourgems@hotmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 Precious Colour Gems.</p>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script>
+        function loadProduct() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('id'));
+            const products = getProducts();
+            const p = products.find(prod => prod.id === productId);
+
+            if (!p) {
+                document.getElementById('product-detail-view').innerHTML = `
+                    <div style="text-align: center; padding: 100px;">
+                        <h1>Gemstone Not Found</h1>
+                        <p>Sorry, we couldn't find the gemstone you're looking for.</p>
+                        <a href="shop.html" class="btn btn-primary" style="margin-top: 20px;">Back to Shop</a>
+                    </div>
+                `;
+                return;
+            }
+
+            document.title = `${p.name} | Precious Colour Gems`;
+
+            const detailHTML = `
+                <div class="product-detail-container">
+                    <!-- Gallery -->
+                    <div class="product-gallery">
+                        <img src="${p.img}" alt="${p.name}" class="main-image" id="target-img">
+                    </div>
+
+                    <!-- Details -->
+                    <div class="product-desc">
+                        <p style="color: var(--text-grey); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 10px;">
+                            ${p.type} | ${p.treatment || 'Natural'}
+                        </p>
+                        <h1>${p.name}</h1>
+                        <p class="price">${p.price}</p>
+
+                        <h3 style="margin-bottom: 20px; color: var(--primary-gold);">Product Specifications</h3>
+                        <table class="spec-table">
+                            <tr>
+                                <td class="spec-label">Weight</td>
+                                <td class="spec-value">${p.weight}</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Shape</td>
+                                <td class="spec-value" style="text-transform: capitalize;">${p.shape.replace('-', ' ')}</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Color</td>
+                                <td class="spec-value">${p.color || 'N/A'}</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Clarity</td>
+                                <td class="spec-value">${p.clarity || 'N/A'}</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Treatment</td>
+                                <td class="spec-value">${p.treatment || 'N/A'}</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Origin</td>
+                                <td class="spec-value">${p.origin || 'N/A'}</td>
+                            </tr>
+                            <tr>
+                                <td class="spec-label">Certificate</td>
+                                <td class="spec-value">${p.certificate || 'N/A'}</td>
+                            </tr>
+                        </table>
+
+                        <div class="product-actions">
+                            <a href="https://wa.me/66814094221?text=I'm interested in ${p.name} (ID: ${p.id})" target="_blank" class="btn btn-primary" style="flex: 1; text-align: center;">Inquire on WhatsApp</a>
+                            <a href="contact.html?gemstone=${p.name}" class="btn btn-outline" style="flex: 1; text-align: center;">Request Details</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('product-detail-view').innerHTML = detailHTML;
+        }
+
+        window.onload = loadProduct;
+    </script>
+</body>
+
+</html>

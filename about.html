@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Precious Colour Gems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .about-section {
+            padding-top: 150px;
+            margin-bottom: 80px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image img {
+            border-radius: 8px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .ethos-section {
+            background-color: var(--light-charcoal);
+            padding: 100px 0;
+            margin-top: 80px;
+        }
+
+        .ethos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .ethos-card {
+            padding: 40px;
+            background: var(--dark-charcoal);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .ethos-card:hover {
+            border-color: var(--primary-gold);
+            transform: translateY(-5px);
+        }
+
+        .ethos-card h3 {
+            color: var(--primary-gold);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="main-header" class="scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">PRECIOUS COLOUR GEMS</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html" style="color: var(--primary-gold);">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container about-section">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&fit=crop&q=80&w=1000"
+                        alt="About PCG">
+                </div>
+                <div class="about-content">
+                    <p
+                        style="color: var(--primary-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">
+                        Our Identity</p>
+                    <h1 style="font-size: 3rem; margin-bottom: 30px;">THE MANUFACTURER</h1>
+                    <p style="margin-bottom: 20px;">Precious Colour Gems (PCG) is a premier gemstone manufacturing firm
+                        based in the heart of the global gemstone trade: Bangkok, Thailand. With decades of experience
+                        in sourcing, cutting, and polishing, we provide unmatched quality direct to collectors and
+                        jewelry houses worldwide.</p>
+                    <p>Our philosophy is simple: Transparency, Quality, and Direct Sourcing. By controlling every step
+                        of the process—from the rough mines to the final polish—we ensure that every stone bearing the
+                        PCG name is a masterpiece of nature refined by human precision.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="ethos-section">
+            <div class="container">
+                <div class="text-center" style="margin-bottom: 60px;">
+                    <h2 style="font-size: 2.5rem;">Why Precious Colour Gems?</h2>
+                    <p style="color: var(--text-grey);">Established trust in every facet.</p>
+                </div>
+                <div class="ethos-grid">
+                    <div class="ethos-card">
+                        <h3>Direct From Mines</h3>
+                        <p>We bypass middle-men by sourcing rough stones directly from mine owners in Sri Lanka,
+                            Mozambique, and Ethiopia. This ensures both authenticity and competitive pricing.</p>
+                    </div>
+                    <div class="ethos-card">
+                        <h3>Master Lapidary</h3>
+                        <p>Our stones are cut by master lapidaries who understand how to maximize the internal fire and
+                            color saturation of each unique crystal.</p>
+                    </div>
+                    <div class="ethos-card">
+                        <h3>Ethical Standards</h3>
+                        <p>We are committed to ethical sourcing and fair labor practices throughout our supply chain,
+                            providing you with gemstones you can truly feel good about.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Precious Colour Gems. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
